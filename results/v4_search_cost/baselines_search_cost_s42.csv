@@ -1,0 +1,9 @@
+dataset,method,search_models_fit,search_time_s,final_eval_time_s,total_time_s,returns_pareto_front,requires_predefined_k,test_macro_f1_at_k
+DataSense,LightGBM Importance,1,5.594,6.964,12.558,False,True,0.9687
+DataSense,Mutual Information,0,12.312,8.98,21.292,False,True,0.9649
+DataSense,Boruta rút gọn (20 vòng),20,84.266,7.171,91.438,False,True,0.9659
+DataSense,Random Selection (20 lần / 1 mức k),0,0.0,128.893,128.893,False,True,0.9324
+NF-UQ-Dedup,LightGBM Importance,1,22.523,40.693,63.216,False,True,0.7933
+NF-UQ-Dedup,Mutual Information,0,7.921,40.193,48.114,False,True,0.7896
+NF-UQ-Dedup,Boruta rút gọn (20 vòng),20,122.028,39.274,161.302,False,True,0.8173
+NF-UQ-Dedup,Random Selection (20 lần / 1 mức k),0,0.0,796.591,796.591,False,True,0.7913

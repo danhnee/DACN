@@ -1,0 +1,14 @@
+{
+  "data": "/home/danh/.gemini/antigravity/scratch/dacn_v4/data/nfuqnids_dedup.parquet",
+  "n_obj": 3,
+  "seed": 43,
+  "pop": 24,
+  "gen": 20,
+  "unique_masks_evaluated": 480,
+  "n_pareto_solutions": 24,
+  "search_time_s": 5228.153,
+  "f3_measure_overhead_s": 660.04,
+  "final_eval_time_s": 1647.712,
+  "total_time_s": 6875.864,
+  "peak_rss_kb": 323604
+}

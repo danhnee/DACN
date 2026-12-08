@@ -92,10 +92,10 @@ results/
 
 - **NSGA-II (Nghiệm $\delta$, $k \in \{17..24\}$, trung bình $k=19.7$):** Test Macro-F1 = **0.9695 $\pm$ 0.0021**
 - **Đối chiếu tại mốc $k=20$ của Baseline (trung bình 6 seeds):**
-  + **Boruta rút gọn ($k=20$):** 0.9684 *(chênh lệch so với NSGA-II $\Delta = +0.0011$, nhỏ hơn độ lệch chuẩn giữa các seed $\sigma = 0.0021$, do đó hiệu năng là tương đương)*
+  + **Boruta rút gọn ($k=20$):** 0.9679 $\pm$ 0.0020 *(chênh lệch so với NSGA-II $\Delta = +0.0016 < \sigma$, hiệu năng tương đương)*
   + **LightGBM Gain ($k=20$):** 0.9687 *(chênh lệch $\Delta = +0.0008 < \sigma$, hiệu năng tương đương)*
   + **Mutual Information ($k=20$):** 0.9664
-  + **Random Selection ($k=20$, 20 runs/seed):** 0.9498 $\pm$ 0.0120
+  + **Random Selection ($k=20$, 20 runs/seed):** 0.9463 $\pm$ 0.0040
 
 ---
 
@@ -116,27 +116,26 @@ results/
 | | Nghiệm cân bằng (Knee) | 6 | 84.6% | 0.8416 | 0.8489 | 0.8687 | `v2_nfuq_s46/final_eval.csv` |
 | **s47** | **Nghiệm chọn $\delta = 1\%$** | **15** | **61.5%** | **0.8770** | **0.8818** | **0.8837** | `v2_nfuq_s47/final_eval.csv` |
 | | Nghiệm cân bằng (Knee) | 7 | 82.1% | 0.8299 | 0.8343 | 0.8531 | `v2_nfuq_s47/final_eval.csv` |
-| **Trung bình** | **Nghiệm chọn $\delta = 1\%$** | **13.5 $\pm$ 1.9** | **65.4%** | **0.8758 $\pm$ 0.0015** | **0.8804 $\pm$ 0.0021** | **0.8851 $\pm$ 0.0026** | *(Tổng hợp 6 seed, ddof=1)* |
+| **Trung bình** | **Nghiệm chọn $\delta = 1\%$** | **13.5 $\pm$ 1.9** | **65.4%** | **0.8758 $\pm$ 0.0015** | **0.8804 $\pm$ 0.0020** | **0.8851 $\pm$ 0.0026** | *(Tổng hợp 6 seed, ddof=1)* |
 
 *(Ghi chú về độ lệch chuẩn: Nếu dùng độ lệch chuẩn tổng thể ddof=0, ta có: $k = 13.5 \pm 1.7$, Test Macro-F1 = $0.8804 \pm 0.0019$, Test MCC = $0.8851 \pm 0.0024$).*
 
 **Đối chiếu sơ bộ với Baseline trên NF-UQ-NIDS-v2 (Tổng hợp 6 seeds s42–s47):**
-> ⚠️ **Lưu ý quan trọng về đối chứng Baseline:** Lưới $k$ cũ của Baseline ($\{5, 10, 15, 20, ...\}$) chỉ có mốc $k=10$ và $k=15$ trùng với một số seed, các mốc $k=13$ và $k=14$ chưa có dữ liệu đối chứng trực tiếp. Việc đặt cạnh Baseline tại $k=15$ dưới đây chỉ mang tính tham khảo sơ bộ:
+> ⚠️ **Lưu ý quan trọng về đối chứng Baseline:** Lưới $k$ cũ của Baseline ($\{5, 10, 15, 20, ...\}$) chỉ có mốc $k=10$ và $k=15$ trùng với một số seed, các mốc $k=13$ và $k=14$ đã được bổ sung đối chứng trực tiếp tại `results/v3_base_nfuq_s*`. Việc đặt cạnh Baseline tại $k=15$ dưới đây chỉ mang tính tham khảo sơ bộ:
 
-- **NSGA-II (Nghiệm $\delta$, $k \in \{10..15\}$, trung bình $k=13.5$):** Test Macro-F1 = **0.8804 $\pm$ 0.0021**
-- **Đối chiếu tại mốc $k=15$ của Baseline (trung bình 5 seeds):**
-  + **Boruta rút gọn ($k=15$):** 0.8795 *(chênh lệch so với NSGA-II $\Delta = +0.0006 < \sigma$, hiệu năng tương đương)*
-  + **LightGBM Gain ($k=15$):** 0.8806 *(chênh lệch $\Delta = -0.0005 < \sigma$, hiệu năng tương đương)*
+- **NSGA-II (Nghiệm $\delta$, $k \in \{10..15\}$, trung bình $k=13.5$):** Test Macro-F1 = **0.8804 $\pm$ 0.0020**
+- **Đối chiếu tại mốc $k=15$ của Baseline (trung bình 6 seeds):**
+  + **Boruta rút gọn ($k=15$):** 0.8800 $\pm$ 0.0013 *(chênh lệch so với NSGA-II $\Delta = +0.0004 < \sigma$, hiệu năng tương đương)*
+  + **LightGBM Gain ($k=15$):** 0.8806 *(chênh lệch $\Delta = -0.0002 < \sigma$, hiệu năng tương đương)*
   + **Mutual Information ($k=15$):** 0.8775
-  + **Random Selection ($k=15$, 20 runs/seed):** 0.8465 $\pm$ 0.0210
+  + **Random Selection ($k=15$, 20 runs/seed):** 0.8473 $\pm$ 0.0056
 
 ---
 
 ### 3.3. Đo lường hiệu năng biên giả lập E1 / E2
-- **Cơ chế mô phỏng phần cứng:** Trong tệp `scripts/benchmark_edge.py`, hàm `os.sched_setaffinity` được dùng trên Linux để gán tiến trình con vào đúng 1 nhân CPU vật lý (E1: core 0) và 2 nhân CPU (E2: cores 0, 1).
-- **Hiện trạng về giới hạn RAM:** Script **chưa thực hiện giới hạn cứng RAM 512MB hoặc 1GB** bằng cgroups hay cờ `--memory` của container Docker.
+- **Cơ chế mô phỏng phần cứng:** Trong tệp `scripts/benchmark_edge.py` (v1), hàm `os.sched_setaffinity` được dùng trên Linux để gán tiến trình con vào đúng 1 nhân CPU vật lý (E1: core 0) và 2 nhân CPU (E2: cores 0, 1). Trong bản nâng cấp `scripts/benchmark_real_edge.py`, hệ thống kết hợp cả `taskset` và Linux Cgroups v2 (`systemd-run --user --scope -p MemoryMax=512M/1G -p MemorySwapMax=0`) lưu tại `results/real_edge_benchmark_summary.csv`.
 - **Bản chất các số đo bộ nhớ:**
-  - Tệp `edge_benchmark_summary.csv`: Cột `peak_rss_kb` ghi nhận đỉnh bộ nhớ vật lý RSS của toàn bộ tiến trình Python thông qua `resource.getrusage(resource.RUSAGE_SELF).ru_maxrss`, đạt giá trị ~305.756 kB (~305 MB) khi nạp mô hình và tập dữ liệu.
+  - Tệp `edge_benchmark_summary.csv` & `real_edge_benchmark_summary.csv`: Cột `peak_rss_kb` ghi nhận đỉnh bộ nhớ vật lý RSS của toàn bộ tiến trình Python thông qua `resource.getrusage(resource.RUSAGE_SELF).ru_maxrss`, đạt ~307.1 MB trên DataSense và ~488.8 MB trên NF-UQ-NIDS-v2.
   - Tệp `edge_benchmark_summary_E2.csv`: Cột `peak_ram_kb` ghi nhận bộ nhớ cấp phát thêm bởi trình thông dịch Python thông qua `tracemalloc` (từ 8.2 kB đến 84.9 kB).
 - **Ghi nhãn môi trường đo thời gian:** Toàn bộ các chỉ số thời gian suy luận trong `final_eval.csv` và `baselines_summary.csv` (`val_infer_s`, `test_infer_s`) đều được đo trên **máy phát triển** (CPU Intel Core i3, hệ điều hành tiêu chuẩn, không giới hạn CPU affinity hay RAM).
 
@@ -147,7 +146,7 @@ results/
 - Script `data/nsga2_fs.py` kích hoạt `eliminate_duplicates=True` trong `pymoo` và lưu đệm băm `cache.pkl` (`self.cache[mask.tobytes()] = F`). Khi một tổ hợp mặt nạ nhị phân xuất hiện lặp lại do toán tử lai ghép hoặc đột biến từ các thế hệ trước, hàm đánh giá tự động tái sử dụng kết quả từ cache mà không gọi lại LightGBM.
 - **Số lượng nghiệm duy nhất thực tế được huấn luyện:**
   - Trên **DataSense IIoT 2025** ($d=71$, không gian tổ hợp $2^{71} \approx 2.36 \times 10^{21}$): Không gian tìm kiếm rất lớn nên hầu như không có cá thể trùng lặp qua các thế hệ. Tất cả các seed s42, s43, s45, s46, s47 đều huấn luyện đủ 480 cá thể duy nhất (riêng seed 44 có 479 cá thể duy nhất, hit cache 1 lần).
-  - Trên **NF-UQ-NIDS-v2** ($d=39$, không gian tổ hợp $2^{39} \approx 5.5 \times 10^{11}$, nhỏ hơn DataSense hơn 4 tỷ lần): Xác suất toán tử di truyền tái tạo lại một nghiệm cũ cao hơn. Cụ thể: Seed 42 có 477 cá thể duy nhất (3 lần hit cache), Seed 43 có 478, Seed 44 có 479, Seed 45 có 479, Seed 46 có 478.
+  - Trên **NF-UQ-NIDS-v2** ($d=39$, không gian tổ hợp $2^{39} \approx 5.5 \times 10^{11}$, nhỏ hơn DataSense hơn 4 tỷ lần): Xác suất toán tử di truyền tái tạo lại một nghiệm cũ cao hơn. Cụ thể: Seed 42 có 477 cá thể duy nhất (3 lần hit cache), Seed 43 có 478, Seed 44 có 479, Seed 45 có 479, Seed 46 có 478, Seed 47 có 478.
 - Cả 480 cá thể đều được đánh giá đầy đủ trong quá trình tiến hóa; số lượng 477 (thay vì 480) mô hình LightGBM huấn luyện thực tế tại s42 NF-UQ phản ánh đúng cơ chế cache hoạt động hiệu quả theo thiết kế.
 
 ---
@@ -165,7 +164,7 @@ results/
 | `val_infer_s` | float | Thời gian suy luận trung vị (giây) trên tập mẫu Validation | Máy phát triển (CPU i3, native) |
 | `test_macro_f1` | float | Điểm Macro-F1 đánh giá trên tập Test độc lập | Máy phát triển |
 | `test_mcc` | float | Điểm MCC trên tập Test độc lập | Máy phát triển |
-| `test_infer_s` | float | Thời gian suy luận (giây) trên toàn bộ tập Test | Máy phát triển (CPU i3, native) |
+| `test_infer_s` | float | Thời gian suy luận trung vị (giây) trên lát cắt cố định 5.000 mẫu tập Test | Máy phát triển (CPU i3, native) |
 | `selected` | string | Đánh dấu nghiệm chọn: `chosen_delta(0.01)` hoặc `knee_balanced` | — |
 | `features` | string | Danh sách tên đặc trưng được chọn (phân cách bằng dấu chấm phẩy `;`) | — |
 

@@ -1,0 +1,14 @@
+{
+  "data": "/mnt/EEAADB20AADAE3DD/Users/Danh/Documents/dacn/data/datasense_10sec_processed.parquet",
+  "n_obj": 2,
+  "seed": 44,
+  "pop": 24,
+  "gen": 20,
+  "unique_masks_evaluated": 478,
+  "n_pareto_solutions": 6,
+  "search_time_s": 733.491,
+  "f3_measure_overhead_s": 0.0,
+  "final_eval_time_s": 93.872,
+  "total_time_s": 827.363,
+  "peak_rss_kb": 309052
+}

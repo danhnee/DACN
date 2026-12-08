@@ -10,8 +10,19 @@ data/*.zip
 data/*.tar.xz
 data/9810e03bba4983da_MOHANAD_A4706/
 data/all_attack_benign_samples/
+data/raw_files/
 data/*.csv
 
-# Temporary / OS files
+# Report / document generation scripts (keep local only, exclude from GitHub)
+generate_baocao_tuan*.py
+scripts/generate_baocao_tuan*.py
+scripts/generate_ketqua_doan*.py
+scripts/build_full_thesis_docx.py
+scripts/build_master_notebook.py
+
+# Temporary / OS / Office lock files
 .DS_Store
 Thumbs.db
+.~lock.*
+notebook_outputs_quick/
+notebook_outputs_full/
