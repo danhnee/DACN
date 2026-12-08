@@ -223,3 +223,21 @@ print(f"Số đặc trưng từng nghiệm: {pareto_mask.sum(axis=1)}")
   1. `data/nsga2_fs.py`: Sinh ra các thư mục `v2_ds_s<seed>/` và `v2_nfuq_s<seed>/`.
   2. `data/baselines.py`: Sinh ra các thư mục `v2_base_datasense_s<seed>/` và `v2_base_nfuq_s<seed>/`.
 - Các tệp nhị phân `.npy`, `.pkl` và `.csv` không được sửa đổi thủ công nhằm đảm bảo tính liêm chính và khách quan tuyệt đối theo quy tắc nghiên cứu khoa học tại [AGENTS.md](../AGENTS.md).
+
+---
+
+## 7. CẬP NHẬT THỰC NGHIỆM BỔ SUNG V3 & V4 (THEO PHẢN HỒI GVHD)
+
+Các thư mục và tệp mới bổ sung ở giai đoạn Tuần 5–8 (không ghi đè kết quả `v2`):
+
+| Thư mục / Tệp | Nội dung chính | Script nguồn |
+|---|---|---|
+| `v3_base_datasense_s42..s47/`, `v3_base_nfuq_s42..s47/`, `v3_wilcoxon_summary.csv` | Đối chứng Baseline tại đúng mức `k` của từng seed NSGA-II (Delta & Knee) và kiểm định Wilcoxon theo cặp (6 seeds). | `scripts/run_v3_matched_baselines.py` |
+| `delta_sensitivity_val.csv`, `duplicate_test_f1_analysis.csv` | Khảo sát độ nhạy ngưỡng `delta` thuần túy trên Validation và lượng hóa tỷ lệ trùng lặp Test–Train (DataSense `1,74%`, NF-UQ gốc `64,14%`). | `scripts/analyze_duplicates_and_sensitivity.py` |
+| `real_edge_benchmark_summary.csv`, `figures/` | Đo 24 kịch bản Cgroups v2 E1/E2 (`Batch = 1` và `Batch = 1024`, Median ± IQR) và bộ 5 biểu đồ khoa học 300 DPI. | `scripts/benchmark_real_edge.py`, `scripts/plot_paper_figures.py` |
+| `v4_nfuq_dedup_s42..s47/`, `v4_base_nfuq_dedup_s42..s47/`, `v4_nfuq_dedup_6seeds_summary.csv`, `v4_nfuq_dedup_wilcoxon.csv` | Thực nghiệm 6 seeds + đối chứng matched-`k` + Wilcoxon trên `data/nfuqnids_dedup.parquet` (66.438 dòng, **0,0000%** trùng Train–Test). Delta vượt `LGBM Imp` `+1,17` đ%, Knee vượt `+10,77` đ%. | `scripts/prepare_nfuq_dedup.py`, `scripts/run_v4_experiments.py` |
+| `v4_ablation_2obj_ds_s42..s47/`, `v4_ablation_2obj_nfuq_dedup_s42..s47/`, `v4_ablation_2obj_vs_3obj_summary.csv` | Ablation Study so sánh NSGA-II 2 mục tiêu `(f1, f2)` vs. 3 mục tiêu `(f1, f2, f3)` qua 6 seeds trên cả 2 bộ dữ liệu. | `scripts/nsga2_fs_ablation.py`, `scripts/run_v4_experiments.py` |
+| `v4_end_to_end_ids/end_to_end_real_pcap_summary_with_throughput.csv`, `fig_end_to_end_t_total.png`, `fig_v4_ablation_and_throughput.png` | Đo End-to-End (`t_extract`, `t_pred`, `t_total`, **Throughput packets/s**, CPU Duty Cycle, Peak RSS) trên 5 cặp `.pcap` + `.json` thật của DataSense trong Linux Cgroups v2 E1/E2. | `scripts/benchmark_end_to_end_real_ids.py` |
+| `v4_per_class_metrics/` | Confusion Matrix (CSV + PNG), Precision, Recall, F1 từng lớp tấn công và tỷ lệ cảnh báo sai (FPR / FNR) qua 6 seeds trên DataSense (8 lớp) và NF-UQ-Dedup (21 lớp). | `scripts/eval_per_class_and_fpr.py` |
+| `v4_search_cost/baselines_search_cost_s42.csv` | So sánh thời gian tìm kiếm (wall-clock) và số lượt huấn luyện giữa Baselines (`LGBM Imp`, `MI`, `Boruta rút gọn`, `Random`) và NSGA-II (2-obj & 3-obj). | `scripts/benchmark_search_cost.py` |
+
